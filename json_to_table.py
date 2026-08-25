@@ -51,27 +51,31 @@ def parse_json_to_table(data: Any) -> str:
     widths = {col: len(col) for col in columns}
     for row in normalized_rows:
         for col in columns:
-            widths[col] = max(widths[col], len(row.get(col, "")))
+            cell = row.get(col, "")
+            widths[col] = max(widths[col], len(cell), len("*"))
 
-    def separator() -> str:
+    def dashed_separator() -> str:
         return "+" + "+".join("-" * (widths[col] + 2) for col in columns) + "+"
 
-    lines = [separator()]
+    def tilded_separator() -> str:
+        return "+" + "+".join("~" * (widths[col] + 2) for col in columns) + "+"
+
+    lines = [dashed_separator()]
     lines.append(
         "|" + "|".join(f" {col.ljust(widths[col])} " for col in columns) + "|"
     )
-    lines.append(separator())
+    lines.append(tilded_separator())
 
     for row in normalized_rows:
         lines.append(
             "|"
             + "|".join(
-                f" {row.get(col, '').ljust(widths[col])} " for col in columns
+                f" {(row.get(col, '*')).ljust(widths[col])} " for col in columns
             )
             + "|"
         )
 
-    lines.append(separator())
+    lines.append(dashed_separator())
     return "\n".join(lines)
 
 
