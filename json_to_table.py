@@ -51,8 +51,8 @@ def parse_json_to_table(data: Any) -> str:
     widths = {col: len(col) for col in columns}
     for row in normalized_rows:
         for col in columns:
-            cell = row.get(col, "")
-            widths[col] = max(widths[col], len(cell), len("*"))
+            cell = row.get(col, "*")
+            widths[col] = max(widths[col], len(cell))
 
     def dashed_separator() -> str:
         return "+" + "+".join("-" * (widths[col] + 2) for col in columns) + "+"

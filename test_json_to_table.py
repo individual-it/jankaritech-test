@@ -31,8 +31,9 @@ class TestParseJsonToTable(unittest.TestCase):
         # "JSON converter" is the longest name -> header row must be wide enough
         header_line = [line for line in result.splitlines() if "name" in line][0]
         self.assertIn("| name           |", header_line)
-        # "language" header padded to width of "Python" (6)
+        # "language" header (8 chars) is wider than any data value
         self.assertIn("| language |", result)
+        self.assertIn("| Python   |", result)
 
     def test_missing_keys_replaced_with_asterisk(self):
         data = [
@@ -60,8 +61,9 @@ class TestParseJsonToTable(unittest.TestCase):
     def test_corners_are_plus(self):
         data = [{"name": "test"}]
         result = parse_json_to_table(data)
-        lines = result.splitlines()
-        for line in lines:
+        for line in result.splitlines():
+            if not line:
+                continue
             if line[0] != "|":
                 self.assertTrue(line.startswith("+"))
                 self.assertTrue(line.endswith("+"))
@@ -69,7 +71,7 @@ class TestParseJsonToTable(unittest.TestCase):
     def test_top_and_bottom_lines_are_dashes(self):
         data = [{"name": "test"}]
         result = parse_json_to_table(data)
-        lines = result.splitlines()
+        lines = [line for line in result.splitlines() if line]
         self.assertTrue(set(lines[0].strip("+")).issubset({"-", "+"}))
         self.assertTrue(set(lines[-1].strip("+")).issubset({"-", "+"}))
 
