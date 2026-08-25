@@ -72,18 +72,18 @@ class TestParseJsonToTable(unittest.TestCase):
         data = [{"name": "test"}]
         result = parse_json_to_table(data)
         lines = [line for line in result.splitlines() if line]
-        self.assertTrue(set(lines[0].strip("+")).issubset({"-", "+"}))
-        self.assertTrue(set(lines[-1].strip("+")).issubset({"-", "+"}))
+        self.assertTrue(set(lines[0]).issubset({"-", "+"}))
+        self.assertTrue(set(lines[-1]).issubset({"-", "+"}))
 
     def test_header_below_line_is_tildes(self):
         data = [{"name": "test"}]
         result = parse_json_to_table(data)
-        lines = result.splitlines()
+        lines = [line for line in result.splitlines() if line]
         header_index = next(
             i for i, line in enumerate(lines) if "name" in line
         )
         separator = lines[header_index + 1]
-        self.assertTrue(set(separator.strip("+")).issubset({"~", "+"}))
+        self.assertTrue(set(separator).issubset({"~", "+"}))
 
     def test_example_from_issue(self):
         data = [
