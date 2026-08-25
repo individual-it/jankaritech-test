@@ -90,8 +90,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             raw = sys.stdin.read()
 
         data = json.loads(raw)
-    except FileNotFoundError:
-        print(f"Error: file not found: {argv[0]}", file=sys.stderr)
+    except OSError as exc:
+        print(f"Error: cannot read file: {exc}", file=sys.stderr)
         return 1
     except json.JSONDecodeError as exc:
         print(f"Error: invalid JSON: {exc}", file=sys.stderr)
