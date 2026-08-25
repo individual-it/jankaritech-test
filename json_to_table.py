@@ -78,13 +78,25 @@ def parse_json_to_table(data: Any) -> str:
 def main(argv: Optional[List[str]] = None) -> int:
     """Read JSON from stdin or a file and print a formatted table."""
     argv = argv if argv is not None else sys.argv[1:]
-    if argv:
-        with open(argv[0], "r", encoding="utf-8") as file:
-            raw = file.read()
-    else:
-        raw = sys.stdin.read()
+    if len(argv) > 1:
+        print("Usage: json_to_table.py [FILE]", file=sys.stderr)
+        return 1
 
-    data = json.loads(raw)
+    try:
+        if argv:
+            with open(argv[0], "r", encoding="utf-8") as file:
+                raw = file.read()
+        else:
+            raw = sys.stdin.read()
+
+        data = json.loads(raw)
+    except FileNotFoundError:
+        print(f"Error: file not found: {argv[0]}", file=sys.stderr)
+        return 1
+    except json.JSONDecodeError as exc:
+        print(f"Error: invalid JSON: {exc}", file=sys.stderr)
+        return 1
+
     print(parse_json_to_table(data))
     return 0
 

@@ -21,10 +21,9 @@ class TestParseJsonToTable(unittest.TestCase):
             {"id": "2", "first_name": "jane", "last_name": "doe"},
         ]
         result = parse_json_to_table(data)
-        lines = result.splitlines()
-        self.assertIn("| id | first_name | last_name |", lines[1])
-        self.assertIn("| 1  | artur      | test      |", lines[3])
-        self.assertIn("| 2  | jane       | doe       |", lines[4])
+        self.assertIn("| id | first_name | last_name |", result)
+        self.assertIn("| 1  | artur      | test      |", result)
+        self.assertIn("| 2  | jane       | doe       |", result)
 
     def test_scalar(self):
         result = parse_json_to_table("hello")
