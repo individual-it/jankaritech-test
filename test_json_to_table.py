@@ -92,14 +92,14 @@ class TestParseJsonToTable(unittest.TestCase):
             {"name": "Graph display", "language": "R", "tests": "should be done"},
             {"name": "IoT monitor", "language": "JS", "accessibility": "not needed", "tests": "none"},
         ]
-        expected = """+----------------+----------+---------------+---------+----------------+
+        expected = """+----------------|----------|---------------|---------|----------------+
 | name           | language | accessibility | quality | tests          |
-+~~~~~~~~~~~~~~~~+~~~~~~~~~~+~~~~~~~~~~~~~~~+~~~~~~~~~+~~~~~~~~~~~~~~~~+
++~~~~~~~~~~~~~~~~|~~~~~~~~~~|~~~~~~~~~~~~~~~|~~~~~~~~~|~~~~~~~~~~~~~~~~+
 | JSON converter | LISP     | high priority | good    | don't exist    |
 | CSV converter  | Python   | *             | bad     | exist          |
 | Graph display  | R        | *             | *       | should be done |
 | IoT monitor    | JS       | not needed    | *       | none           |
-+----------------+----------+---------------+---------+----------------+"""
++----------------|----------|---------------|---------|----------------+"""
         self.assertEqual(parse_json_to_table(data), expected)
 
 
