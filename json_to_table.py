@@ -55,10 +55,10 @@ def parse_json_to_table(data: Any) -> str:
             widths[col] = max(widths[col], len(cell))
 
     def dashed_separator() -> str:
-        return "+" + "|".join("-" * (widths[col] + 2) for col in columns) + "+"
+        return "+" + "+".join("-" * (widths[col] + 2) for col in columns) + "+"
 
     def tilded_separator() -> str:
-        return "+" + "|".join("~" * (widths[col] + 2) for col in columns) + "+"
+        return "+" + "+".join("~" * (widths[col] + 2) for col in columns) + "+"
 
     lines = [dashed_separator()]
     lines.append(
